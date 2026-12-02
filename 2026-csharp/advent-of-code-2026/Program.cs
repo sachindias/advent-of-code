@@ -1,20 +1,33 @@
 ﻿using Day1;
+using Day2;
 
 public class Program
 {
     public static void Main()
     {
         
-        //Day 1
-        var testNumbers = D1_Tasks.LoadData("testInput.txt");
-        var numbers = D1_Tasks.LoadData("input.txt");
+        // Day 1
+        // var testNumbers = D1_Tasks.LoadData("testInput.txt");
+        // var numbers = D1_Tasks.LoadData("input.txt");
+        //
+        // Console.WriteLine("TESTING");
+        // D1_Tasks.Task1(testNumbers);
+        // D1_Tasks.Task2(testNumbers);
+        //
+        // Console.WriteLine("ANSWER");
+        // D1_Tasks.Task1(numbers);
+        // D1_Tasks.Task2(numbers);
+        
+        // Day 2
+        var testProgram = D2_Tasks.LoadData("testInput.txt");
+        var program = D2_Tasks.LoadData("input.txt");
         
         Console.WriteLine("TESTING");
-        D1_Tasks.Task1(testNumbers);
-        D1_Tasks.Task2(testNumbers);
+        D2_Tasks.Task1(testProgram);
+        D2_Tasks.Task2(testProgram);
         
         Console.WriteLine("ANSWER");
-        D1_Tasks.Task1(numbers);
-        D1_Tasks.Task2(numbers);
+        D2_Tasks.Task1(program);
+        D2_Tasks.Task2(program);
     }
 }

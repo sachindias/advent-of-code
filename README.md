@@ -11,8 +11,8 @@ A repository for the code I write for Advent of Code
     ⭐ Part 1: ★★★★★★★★★★☆☆ 10/12<br>
     ⭐ Part 2: ★★★★★★★★★☆☆☆ 9/12  
 - **2026** - C# (.NET 10.0) - [`2026-csharp/`](./2026-csharp/)<br>
-  ⭐ Part 1: ★☆☆☆☆☆☆☆☆☆☆☆ 1/12<br>
-  ⭐ Part 2: ★☆☆☆☆☆☆☆☆☆☆☆ 1/12
+  ⭐ Part 1: ★★☆☆☆☆☆☆☆☆☆☆ 2/12<br>
+  ⭐ Part 2: ★★☆☆☆☆☆☆☆☆☆☆ 2/12
 
 See each folder's README for setup and usage instructions.
 
