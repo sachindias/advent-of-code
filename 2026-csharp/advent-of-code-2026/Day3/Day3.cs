@@ -3,8 +3,6 @@ using System;
 
 public class D3Tasks
 {
-    private static string repeatPattern = "roygbv";
-    
     public static List<int[]> LoadData(string fileName)
     {
         string rawInput = File.ReadAllText($"C:\\Users\\dias01s\\SafeDownloads\\advent-of-code\\2026-csharp\\advent-of-code-2026\\Day3\\{fileName}");
