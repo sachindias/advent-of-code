@@ -2,6 +2,7 @@
 using Day2;
 using Day3;
 using Day4;
+using Day5;
 
 public class Program
 {
@@ -59,6 +60,15 @@ public class Program
         // D4Tasks.Task1(barcodes);
         // D4Tasks.Task2(barcodes);
         
+        // Day 5
+        var testCalculator = D5Tasks.LoadData("testInput.txt");
+        var calculator = D5Tasks.LoadData("input.txt");
+        
+        Console.WriteLine("TESTING");
+        D5Tasks.Task1(testCalculator);
+        
+        Console.WriteLine("ANSWER");
+        D5Tasks.Task1(calculator);
         
     }
 }
