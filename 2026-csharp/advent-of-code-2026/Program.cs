@@ -1,6 +1,7 @@
 ﻿using Day1;
 using Day2;
 using Day3;
+using Day4;
 
 public class Program
 {
@@ -34,15 +35,30 @@ public class Program
         
         
         // Day 3
-        var testForest = D3Tasks.LoadData("testInput.txt");
-        var forest = D3Tasks.LoadData("input.txt");
+        // var testForest = D3Tasks.LoadData("testInput.txt");
+        // var forest = D3Tasks.LoadData("input.txt");
+        //
+        // Console.WriteLine("TESTING");
+        // D3Tasks.Task1(testForest);
+        // D3Tasks.Task2(testForest);
+        //
+        // Console.WriteLine("ANSWER");
+        // D3Tasks.Task1(forest);
+        // D3Tasks.Task2(forest);
         
-        Console.WriteLine("TESTING");
-        D3Tasks.Task1(testForest);
-        D3Tasks.Task2(testForest);
         
-        Console.WriteLine("ANSWER");
-        D3Tasks.Task1(forest);
-        D3Tasks.Task2(forest);
+        // Day 4
+        // var testBarcodes = D4Tasks.LoadData("testInput.txt");
+        // var barcodes = D4Tasks.LoadData("input.txt");
+        //
+        // Console.WriteLine("TESTING");
+        // D4Tasks.Task1(testBarcodes);
+        // D4Tasks.Task2(testBarcodes);
+        //
+        // Console.WriteLine("ANSWER");
+        // D4Tasks.Task1(barcodes);
+        // D4Tasks.Task2(barcodes);
+        
+        
     }
 }
