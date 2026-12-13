@@ -66,9 +66,11 @@ public class Program
         
         Console.WriteLine("TESTING");
         D5Tasks.Task1(testCalculator);
+        D5Tasks.Task2(testCalculator);
         
         Console.WriteLine("ANSWER");
         D5Tasks.Task1(calculator);
+        D5Tasks.Task2(calculator);
         
     }
 }

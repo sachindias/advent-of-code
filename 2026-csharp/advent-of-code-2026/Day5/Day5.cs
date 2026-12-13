@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Diagnostics;
 
 public class D5Tasks
 {
@@ -14,114 +15,115 @@ public class D5Tasks
         return rawInput.Split(" ").Select(str => str.Replace("[", "").Replace("]", "")).ToArray();
 
     }
-
+    
     public static void Task1(string[] calculatorKeys)
     {
-        List<int[]> combinations = new List<int[]>();
+        Stopwatch stopwatch = Stopwatch.StartNew();
         
-        for (var i = 0; i < calculatorKeys.Length; i++)
+        List<int> allNumbers = new List<int>() { 0 };
+        List<int> foundNumbers = new List<int>();
+        List<int> numbersToExplore = new List<int> { 0 };
+
+        for (int iteration = 0; iteration < 3; iteration++)
         {
-            combinations.Add([i]);
-            for (var j = 0; j < calculatorKeys.Length; j++)
+            foundNumbers.Clear();
+            for (var i = 0; i < numbersToExplore.Count; i++)
             {
-                combinations.Add([i, j]);
-                for (var k = 0; k < calculatorKeys.Length; k++)
+                for (var j = 0; j < calculatorKeys.Length; j++)
                 {
-                    combinations.Add([i, j, k]);
+                    int newValue = CalculatorLogic(calculatorKeys[j], numbersToExplore[i]);
+                    if (!allNumbers.Contains(newValue))
+                    {
+                        allNumbers.Add(newValue);
+                        foundNumbers.Add(newValue);
+                    }
+
                 }
             }
+            numbersToExplore = new List<int>(foundNumbers);
         }
         
-        int totalvalue = 0;
-        List<int> acceptedValues = new List<int>();
-        for (var i = 0; i < combinations.Count; i++)
-        {
-            int value = runCalculator(calculatorKeys, combinations[i]);
-            
-            if (acceptedValues.Contains(value))
-            {
-                continue;
-            }
-            
-            acceptedValues.Add(value);
-            totalvalue += value;
-        }       
+        int totalvalue = allNumbers.Sum();
+
         
-        Console.WriteLine($"The answer to day 5, task 1 is {totalvalue}");
+        Console.WriteLine($"The answer to day 5, task 1 is {totalvalue}: Time taken: {stopwatch.ElapsedMilliseconds/1000}.{stopwatch.ElapsedMilliseconds % 1000} s");
     }
 
     public static void Task2(string[] calculatorKeys)
     {
-
-        Console.WriteLine($"The answer to day 5, task 2 is {1}");
-    }
-    
-    private static int runCalculator(string[] calculatorKeys, int[] combination)
-    {
-        int finalValue = 0;
+        Stopwatch stopwatch = Stopwatch.StartNew();
         
-        try
-        {
-            for (var i = 0; i < combination.Length; i++)
-            {
-                // *
-                if (calculatorKeys[combination[i]].Contains('*'))
-                {
-                    Console.WriteLine($"multiply {i}: {finalValue} * {int.Parse(calculatorKeys[combination[i]].Substring(1))}");
-                    finalValue = finalValue * int.Parse(calculatorKeys[combination[i]].Substring(1));
-                }
-                
-                // /
-                else if (calculatorKeys[combination[i]].Contains('/'))
-                {
-                    Console.WriteLine($"divide {i}: {finalValue} / {int.Parse(calculatorKeys[combination[i]].Substring(1))}");
-                    finalValue = finalValue / int.Parse(calculatorKeys[combination[i]].Substring(1));
-                }
-                
-                // convert digits
-                else if (calculatorKeys[combination[i]].Contains("->"))
-                {
-                    char initialInt = calculatorKeys[combination[i]][0];
-                    char finalInt = calculatorKeys[combination[i]][^1];
-                    
-                    int newValue = int.Parse(finalValue.ToString().Replace(initialInt, finalInt));
-                    
-                    finalValue = newValue;
-                    Console.WriteLine($"convert digits {i}: {newValue}");
-                }
-                
-                // convert to octal
-                else if (calculatorKeys[combination[i]].Contains("oct"))
-                {
-                    int newValue = int.Parse(Convert.ToString(finalValue, 8));
-                    finalValue = newValue;
-                    Console.WriteLine($"convert to octal {i}: {newValue}");
-                }
-                
-                // remove last digit
-                else if (calculatorKeys[combination[i]].Contains("bksp"))
-                {
-                    int newValue = int.Parse(finalValue.ToString()[..^1]);
-                    finalValue = newValue;
-                    Console.WriteLine($"last digit {i}: {newValue}");
-                }
+        List<int> allNumbers = new List<int>() { 0 };
+        List<int> foundNumbers = new List<int>();
+        List<int> numbersToExplore = new List<int> { 0 };
 
-                // add digit to end
-                else
+        while (numbersToExplore.Count > 0)
+        {
+            foundNumbers.Clear();
+            for (var i = 0; i < numbersToExplore.Count; i++)
+            {
+                for (var j = 0; j < calculatorKeys.Length; j++)
                 {
-                    int newValue = int.Parse(finalValue + calculatorKeys[combination[i]]);
-                    finalValue = newValue;
-                    Console.WriteLine($"add digit {i}: {newValue}");
+                    int newValue = CalculatorLogic(calculatorKeys[j], numbersToExplore[i]);
+                    if (!allNumbers.Contains(newValue) && newValue.ToString().Count() <= 4)
+                    {
+                        allNumbers.Add(newValue);
+                        foundNumbers.Add(newValue);
+                    }
+
                 }
             }
-            
-            Console.WriteLine($"{finalValue}");
-            return finalValue;
+            numbersToExplore = new List<int>(foundNumbers);
         }
-        catch (Exception e)
+        
+        int totalvalue = allNumbers.Sum();
+        
+        Console.WriteLine($"The answer to day 5, task 2 is {totalvalue}: Time taken: {stopwatch.ElapsedMilliseconds/1000}.{stopwatch.ElapsedMilliseconds % 1000} s");
+    }
+
+    private static int CalculatorLogic(string key, int finalValue)
+    {
+        // *
+        if (key.Contains('*'))
         {
-            Console.WriteLine($"Error calculating {string.Join(",", combination.Select(index => calculatorKeys[index]))}: {e.Message}");
-            return 0;
+            return finalValue * int.Parse(key.Substring(1));
+        }
+        
+        // /
+        if (key.Contains('/'))
+        {
+            return finalValue / int.Parse(key.Substring(1));
+        }
+        
+        // convert digits
+        if (key.Contains("->"))
+        {
+            char initialInt = key[0];
+            char finalInt = key[^1];
+            
+            return int.Parse(finalValue.ToString().Replace(initialInt, finalInt));
+        }
+        
+        // convert to octal
+        if (key.Contains("oct"))
+        {
+            return int.Parse(Convert.ToString(finalValue, 8));
+        }
+        
+        // remove last digit
+        if (key.Contains("bksp"))
+        {
+            if (finalValue == 0 || finalValue.ToString().Length <= 1 )
+            {
+                return 0;
+            }
+            
+            return int.Parse(finalValue.ToString()[..^1]);
+        }
+
+        // add digit to end
+        {
+            return int.Parse(finalValue + key);
         }
     }
 }
